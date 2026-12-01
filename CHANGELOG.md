@@ -1,3 +1,9 @@
+## [1.0.0-dev.4](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-01)
+
+### ✨ New Features
+
+* Add Fix recording storage detection patch ([377a93d](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/377a93d763dbb79ac13289f80c063738f3a66577))
+
 ## [1.0.0-dev.3](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-01)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.3** (`dev`) · **18 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.4** (`dev`) · **19 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -19,6 +19,7 @@
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |
 | **Enable experimental features** | Adds feature flags for trick play, bookmarks, rotation and other hidden options. |
 | **Enable recording** | Enables recording UI and the tuner service recording path. |
+| **Fix recording storage detection** | Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()="", so the service reports 0 MB / 0 min for SD storage and never passes a root path to the native tuner library. Makes it report mounted and return the primary shared storage path (/storage/emulated/0). Experimental; use together with Grant storage permissions and grant the storage permission in Android settings. |
 | **Grant storage permissions** | Adds external storage permissions to the manifest so the tuner service can detect recording storage. Experimental: the app declares no storage permission and its SD mount check is stubbed, so this alone may not make recording work. The added permissions still have to be granted in Android settings. |
 | **Ignore external display** | Reports that no external display is connected so playback keeps running. |
 | **Override config entries** | Writes user supplied key/value pairs into app_settings.dat.<br><sub>Options: Config entries</sub> |

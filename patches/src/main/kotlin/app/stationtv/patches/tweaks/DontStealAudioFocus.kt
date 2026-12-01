@@ -1,6 +1,5 @@
 package app.stationtv.patches.tweaks
 
-import app.morphe.patcher.extensions.InstructionExtensions.getInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.stationtv.patches.shared.AudioOutputManagerAudioFocusFingerprint
@@ -17,7 +16,7 @@ val dontStealAudioFocusPatch = patch(
 
     execute {
         val method = AudioOutputManagerAudioFocusFingerprint.method
-        val instructions = method.getInstructions()
+        val instructions = method.implementation!!.instructions
         val invokeIndex = instructions.indexOfFirst { instruction ->
             (instruction as? ReferenceInstruction)?.reference?.toString()
                 ?.contains("requestAudioFocus") == true

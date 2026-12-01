@@ -1,3 +1,9 @@
+## [1.0.0-dev.13](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.12...v1.0.0-dev.13) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* give Fabricate SD card info skip label a target instruction ([449e542](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/449e5422021e99af6e681854db1f18efc6aba1ef))
+
 ## [1.0.0-dev.12](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.11...v1.0.0-dev.12) (2026-12-01)
 
 ### ✨ New Features

@@ -145,3 +145,12 @@ val disableWebBrowserPatch = patch(
     compatibleWith(COMPATIBILITY_STATIONTV)
     execute { ConfigEditor.edit("ENABLE_WEB_BROWSER" to "false") }
 }
+
+val enableFileLoggingPatch = patch(
+    name = "Enable file logging",
+    description = "Writes the app log to a file under the app external files directory (files/Logger). The app logs nowhere by default: file logging is off (IS_LOGING_TO_FILE) and no logcat listener is registered. For diagnosing the tuner service, storage and recording behaviour.",
+    default = false
+) {
+    compatibleWith(COMPATIBILITY_STATIONTV)
+    execute { ConfigEditor.edit("IS_LOGING_TO_FILE" to "true") }
+}

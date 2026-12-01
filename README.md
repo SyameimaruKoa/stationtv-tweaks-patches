@@ -2,7 +2,13 @@
 
 Patches for the PIX-DT300N Android StationTV app (`jp.pixela.px02.stationtv.localtuner.full.app`).
 
-Add this repository URL to Morphe Manager: `https://github.com/SyameimaruKoa/stationtv-tweaks-patches`
+Add this patch source to Morphe Manager on your Android device:
+
+<a href="https://morphe.software/add-source?github=SyameimaruKoa/stationtv-tweaks-patches&name=StationTV+Tweaks">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
+
+Or manually add this repository URL to Morphe Manager: `https://github.com/SyameimaruKoa/stationtv-tweaks-patches`
 
 ## Patches
 

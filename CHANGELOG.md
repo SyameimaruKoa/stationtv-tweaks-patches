@@ -1,3 +1,13 @@
+## [1.0.0-dev.9](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-01)
+
+### ✨ New Features
+
+* add Don't steal audio focus patch ([dabdb06](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/dabdb065185a2d27b654e78cb0384592d1149cbe))
+
+### 🐛 Bug Fixes
+
+* use implementation instructions in Don't steal audio focus patch ([29e8965](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/29e8965dab08312779cf71d3e51e575a04a07000))
+
 ## [1.0.0-dev.8](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-01)
 
 ### 🐛 Bug Fixes

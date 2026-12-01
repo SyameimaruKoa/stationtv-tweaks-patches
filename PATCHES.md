@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.8** (`dev`) · **20 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.9** (`dev`) · **21 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -14,6 +14,7 @@
 | **Allow screenshots** | Removes the FLAG_SECURE flag so playback screens can be captured. |
 | **Block PIXELA transmissions** | Stops viewing ranking and syslog transmissions to PIXELA servers. |
 | **Disable web browser** | Disables the built-in web browser: hides the web button, removes the web browser settings and the split web view (ENABLE_WEB_BROWSER=false; the key is absent by default, which the app treats as enabled). |
+| **Don't steal audio focus** | Every screen of the app requests AUDIOFOCUS_GAIN when its window gains focus (BaseActivity.onWindowFocusChanged -&gt; AudioOutputManager.audioFocus), which stops music playing in other apps as soon as the app is opened. This replaces the AudioManager.requestAudioFocus call inside audioFocus() with a constant AUDIOFOCUS_REQUEST_GRANTED result, so the app behaves as if focus had been granted (its post-focus actions and unmute still run) but other apps are never interrupted. Trade-off: the app no longer receives audio focus loss events, so it does not auto-mute when another app takes focus. Experimental. |
 | **Enable background playback by default** | Changes the initial background playback setting to on. |
 | **Enable camera launch** | Enables the QR code camera function. |
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |

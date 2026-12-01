@@ -1,5 +1,577 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.0.0",
-  "patches": []
+  "version": "1.0.0-dev.1",
+  "patches": [
+    {
+      "name": "Allow dGuide cooperation",
+      "description": "Controls dGuide intent cooperation independently of PIXELA transmissions.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "Allow dGuide cooperation",
+          "title": null,
+          "description": "Allow dGuide to open programs and reservations in StationTV.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Allow screenshots",
+      "description": "Removes the FLAG_SECURE flag so playback screens can be captured.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block PIXELA transmissions",
+      "description": "Stops viewing ranking and syslog transmissions to PIXELA servers.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable MiniTV",
+      "description": "Adds the MiniTV flag. The service is not declared in this build, so verify on device.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable background playback by default",
+      "description": "Changes the initial background playback setting to on.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable camera launch",
+      "description": "Enables the QR code camera function.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable debug displays",
+      "description": "Shows antenna intensity and fullseg debug information.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable experimental features",
+      "description": "Adds feature flags for trick play, bookmarks, rotation and other hidden options.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable recording",
+      "description": "Enables recording UI and the tuner service recording path.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Ignore external display",
+      "description": "Reports that no external display is connected so playback keeps running.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Override config entries",
+      "description": "Writes user supplied key/value pairs into app_settings.dat.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "Config entries",
+          "title": null,
+          "description": "One KEY=VALUE per entry. Only missing keys are added; existing values are replaced.",
+          "required": false,
+          "type": "java.util.List<java.lang.String> (Kotlin reflection is not available)",
+          "default": [],
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Relax reception thresholds",
+      "description": "Lowers the signal levels required for fullseg playback.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Relax shutdown limits",
+      "description": "Relaxes battery, memory and tuner timeout limits.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Relax while-watching restrictions",
+      "description": "Keeps TV volume control active when other audio is playing.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Replace web pages",
+      "description": "Replaces the in-app web top page and Google search with a blank page.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Retain original signature",
+      "description": "Keeps the original signature blocks for apps that read their own certificate.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Shorten reception refresh",
+      "description": "Shortens reception level refresh intervals.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show antenna and sound settings",
+      "description": "Shows antenna and sound setting menus.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip first-run guides",
+      "description": "Marks first-run guides and dialogs as already shown.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
 }

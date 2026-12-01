@@ -19,14 +19,11 @@ Default on:
 - Relax while-watching restrictions
 - Block PIXELA transmissions
 - Allow dGuide cooperation (Morphe option toggle, default on)
-- Skip first-run guides
 - Enable recording
 
 Implemented but default off (enable any time in Expert mode):
 
-- Enable MiniTV
 - Enable camera launch
-- Show antenna and sound settings
 - Shorten reception refresh
 - Relax reception thresholds
 - Relax shutdown limits
@@ -36,6 +33,7 @@ Implemented but default off (enable any time in Expert mode):
 - Replace web pages
 - Override config entries
 - Retain original signature
+- Grant storage permissions (experimental)
 
 ## Build
 
@@ -50,5 +48,5 @@ The bundle is written to `patches/build/libs/patches-*.mpp`.
 ## Notes
 
 - `assets/app_settings.dat` edits replace existing values and add keys only when missing.
-- MiniTV, recording and other feature flags must be verified on a device with the tuner attached.
+- Recording and other feature flags must be verified on a device with the tuner attached.
 - Do not commit original APKs, keys, logs or recordings.

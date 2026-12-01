@@ -1,3 +1,9 @@
+## [1.0.0-dev.7](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* point recording storage at the app-owned external files directory ([22b570b](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/22b570b9d8b05e1d7e65e3104f8edf978a141109))
+
 ## [1.0.0-dev.6](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-01)
 
 ### 🐛 Bug Fixes

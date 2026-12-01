@@ -2,7 +2,9 @@ package app.stationtv.patches.tweaks
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringsOption
+import app.morphe.patcher.util.returnEarly
 import app.stationtv.patches.shared.Constants.COMPATIBILITY_STATIONTV
+import app.stationtv.patches.shared.LoggerIsLoggableFingerprint
 import app.stationtv.patches.shared.ConfigEditor
 
 val enableCameraLaunchPatch = patch(
@@ -148,9 +150,13 @@ val disableWebBrowserPatch = patch(
 
 val enableFileLoggingPatch = patch(
     name = "Enable file logging",
-    description = "Writes the app log to a file under the app external files directory (files/Logger). The app logs nowhere by default: file logging is off (IS_LOGING_TO_FILE) and no logcat listener is registered. For diagnosing the tuner service, storage and recording behaviour.",
+    description = "Turns the app logging on and writes it to a file under the app external files directory (files/Logger), as well as to logcat. Two off-switches are overridden: the release build hard-gates every Logger call behind BuildMode.isDebugBuild()=false (Logger.isLoggable is patched to always true), and file output is off unless IS_LOGING_TO_FILE=true. For diagnosing the tuner service, storage and recording behaviour.",
     default = false
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
-    execute { ConfigEditor.edit("IS_LOGING_TO_FILE" to "true") }
+
+    execute {
+        ConfigEditor.edit("IS_LOGING_TO_FILE" to "true")
+        LoggerIsLoggableFingerprint.method.returnEarly(true)
+    }
 }

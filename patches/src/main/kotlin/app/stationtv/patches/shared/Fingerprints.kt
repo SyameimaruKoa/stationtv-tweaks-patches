@@ -97,3 +97,10 @@ object SdMountCheckerGetSdPathFingerprint : Fingerprint(
     name = "getSdPath",
     returnType = "Ljava/lang/String;"
 )
+
+object LoggerIsLoggableFingerprint : Fingerprint(
+    definingClass = "Ljp/pixela/px02/stationtv/commonLib/android/log/Logger;",
+    name = "isLoggable",
+    parameters = listOf("I"),
+    returnType = "Z"
+)

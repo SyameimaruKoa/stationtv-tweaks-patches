@@ -8,13 +8,13 @@ import app.stationtv.patches.shared.SdMountCheckerIsSdMountedFingerprint
 
 val fixRecordingStoragePatch = patch(
     name = "Fix recording storage detection",
-    description = "Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()=\"\", so the service never passes a root path to the native tuner library. Makes it report mounted and return the app-specific external files directory (/storage/emulated/0/Android/data/jp.pixela.px02.stationtv.localtuner.full.app/files), which the app can always write without any permission. Device logs showed the shared storage root /storage/emulated/0 is accepted by setSdRootPath (err=0) but the FS recording initialization fails there (setFsRootPath err=-1, getSdCardInfo returns null), so the recording target is moved into the app-owned directory. Experimental; use together with Enable recording.",
+    description = "Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()=\"\", so the service never passes a root path to the native tuner library. Makes it report mounted and return the app-private internal files directory (/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files). Device logs showed the native FS recording initialization fails (setFsRootPath err=-1, getSdCardInfo returns null) for every path on the emulated shared storage volume (/storage/emulated/0 and the app-owned directory on it), so the recording target is moved to internal storage on a real filesystem. Experimental; use together with Enable recording.",
     default = false
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
 
     execute {
         SdMountCheckerIsSdMountedFingerprint.method.returnEarly(true)
-        SdMountCheckerGetSdPathFingerprint.method.returnEarly("/storage/emulated/0/Android/data/jp.pixela.px02.stationtv.localtuner.full.app/files")
+        SdMountCheckerGetSdPathFingerprint.method.returnEarly("/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files")
     }
 }

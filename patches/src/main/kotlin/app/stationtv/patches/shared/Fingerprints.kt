@@ -111,3 +111,10 @@ object AudioOutputManagerAudioFocusFingerprint : Fingerprint(
     parameters = listOf(),
     returnType = "Z"
 )
+
+object ControlInterfaceSetFsRootPathFingerprint : Fingerprint(
+    definingClass = "Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;",
+    name = "setFsRootPath",
+    parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+    returnType = "I"
+)

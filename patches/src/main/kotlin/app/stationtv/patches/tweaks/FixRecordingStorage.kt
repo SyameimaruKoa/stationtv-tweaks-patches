@@ -1,20 +1,41 @@
 package app.stationtv.patches.tweaks
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.stationtv.patches.shared.Constants.COMPATIBILITY_STATIONTV
+import app.stationtv.patches.shared.ControlInterfaceSetFsRootPathFingerprint
 import app.stationtv.patches.shared.SdMountCheckerGetSdPathFingerprint
 import app.stationtv.patches.shared.SdMountCheckerIsSdMountedFingerprint
 
 val fixRecordingStoragePatch = patch(
     name = "Fix recording storage detection",
-    description = "Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()=\"\", so the service never passes a root path to the native tuner library. Makes it report mounted and return the app-private internal files directory (/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files). Device logs showed the native FS recording initialization fails (setFsRootPath err=-1, getSdCardInfo returns null) for every path on the emulated shared storage volume (/storage/emulated/0 and the app-owned directory on it), so the recording target is moved to internal storage on a real filesystem. Experimental; use together with Enable recording.",
+    description = "Un-stubs the SD mount checker and repairs the native FS recording initialization. Device logs showed: (1) this build hard-codes SdMountChecker.isSdMounted()=false and getSdPath()=\"\", so no root path ever reaches the native tuner library; (2) the native FSInitialize rejects every path on the emulated shared storage volume, but accepts app-private internal storage; (3) a successful FSInitialize leaves on-disk state that makes every later FSInitialize call fail (err=-1) and poisons the native state, and the app calls setFsRootPath on every service connect. So this patch makes getSdPath() return a fresh dedicated subdirectory of the app-private files dir, and makes ControlInterface.setFsRootPath call the native initializer only once per process (later calls report success without touching native). Note: the memory-usage dialog may still show 0 MB because the native device-state query appears to be stubbed; judge by whether recording actually starts. Experimental; use together with Enable recording.",
     default = false
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
 
     execute {
         SdMountCheckerIsSdMountedFingerprint.method.returnEarly(true)
-        SdMountCheckerGetSdPathFingerprint.method.returnEarly("/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files")
+        SdMountCheckerGetSdPathFingerprint.method.returnEarly("/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files/fsrec")
+
+        // Once-only guard: if the flag property exists, return 0 without calling native again.
+        // Otherwise set the flag and fall through to the original body.
+        ControlInterfaceSetFsRootPathFingerprint.method.addInstructions(
+            0,
+            """
+            const-string v0, "stationtv.fsroot.ok"
+            invoke-static { v0 }, Ljava/lang/System;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object v0
+            if-eqz v0, :fsroot_not_done
+            const/4 v0, 0x0
+            return v0
+            :fsroot_not_done
+            const-string v0, "stationtv.fsroot.ok"
+            const-string v1, "1"
+            invoke-static { v0, v1 }, Ljava/lang/System;->setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+            move-result-object v0
+            """
+        )
     }
 }

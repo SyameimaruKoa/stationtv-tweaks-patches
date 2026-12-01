@@ -21,8 +21,8 @@ val grantStoragePermissionsPatch = patch(
                 "android.permission.READ_EXTERNAL_STORAGE",
                 "android.permission.WRITE_EXTERNAL_STORAGE"
             ).filter { it !in declared }.forEach { permission ->
-                root.appendChild("uses-permission") { element ->
-                    element.setAttribute("android:name", permission)
+                root.appendChild("uses-permission") {
+                    setAttribute("android:name", permission)
                 }
             }
         }

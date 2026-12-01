@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T07:19:11",
-  "description": "## 1.0.0-dev.1 (2026-12-01)\n\n### ✨ New Features\n\n* Add StationTV patch bundle ([28e10c4](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/28e10c4950e4d6cae4bebf72009917ab031a04bc))",
-  "download_url": "https://github.com/SyameimaruKoa/stationtv-tweaks-patches/releases/download/v1.0.0-dev.1/patches-1.0.0-dev.1.mpp",
+  "created_at": "2026-12-01T07:52:24",
+  "description": "## [1.0.0-dev.2](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* Update README patch list to match the current bundle ([6046343](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/6046343a466f089c3a6f0024c18663cd1b09578c))",
+  "download_url": "https://github.com/SyameimaruKoa/stationtv-tweaks-patches/releases/download/v1.0.0-dev.2/patches-1.0.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.1"
+  "version": "1.0.0-dev.2"
 }

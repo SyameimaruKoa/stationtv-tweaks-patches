@@ -136,3 +136,12 @@ val genericConfigOverridePatch = patch(
         if (pairs.isNotEmpty()) ConfigEditor.edit(*pairs.toTypedArray())
     }
 }
+
+val disableWebBrowserPatch = patch(
+    name = "Disable web browser",
+    description = "Disables the built-in web browser: hides the web button, removes the web browser settings and the split web view (ENABLE_WEB_BROWSER=false; the key is absent by default, which the app treats as enabled).",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_STATIONTV)
+    execute { ConfigEditor.edit("ENABLE_WEB_BROWSER" to "false") }
+}

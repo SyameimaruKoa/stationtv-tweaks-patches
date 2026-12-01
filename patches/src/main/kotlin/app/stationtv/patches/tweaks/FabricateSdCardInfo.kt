@@ -31,6 +31,14 @@ import app.stationtv.patches.shared.ControlInterfaceGetSdCardInfoFingerprint
 // those copies and the fall-through path needs no register fixups at all.
 // Wide moves use move-wide/from16 because plain move-wide only encodes 4-bit
 // registers and the scratch area lives above v15.
+//
+// The skip label must NOT be the last line of the snippet: in dev.12 it was, and
+// it resolved into the middle of the inserted block, so the branch path reached
+// an invoke on an undefined register and ART rejected the whole class with a
+// VerifyError at load time. The trailing const gives the label a concrete
+// instruction to attach to (it then falls through to the original body) and
+// normalizes v8, which holds a reference on one branch path and a long on the
+// other.
 private const val FABRICATE_SMALI = """
     sget-object v8, Ljp/co/pixela/px02/AirTunerService/Message/StorageType;->EmbeddedStorage:Ljp/co/pixela/px02/AirTunerService/Message/StorageType;
     if-ne v5, v8, :fabricate_skip
@@ -77,6 +85,7 @@ private const val FABRICATE_SMALI = """
     invoke-virtual {v10, v11}, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;->setOnesegInfo(Z)V
     return-object v10
     :fabricate_skip
+    const/4 v8, 0x0
 """
 
 val fabricateSdCardInfoPatch = patch(

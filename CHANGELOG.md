@@ -1,3 +1,9 @@
+## [1.0.0-dev.11](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.10...v1.0.0-dev.11) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* redirect FS internal dir away from stateful app_nvram ([430bfef](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/430bfef9257c88e573a72be40cb0152e5b221722))
+
 ## [1.0.0-dev.10](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.9...v1.0.0-dev.10) (2026-12-01)
 
 ### 🐛 Bug Fixes

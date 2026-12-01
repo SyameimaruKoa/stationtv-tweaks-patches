@@ -1,3 +1,9 @@
+## [1.0.0-dev.6](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* Make Enable file logging un-gate the release logger ([56578ee](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/56578ee0916ce6221aec7f9e801ab636c295b444))
+
 ## [1.0.0-dev.5](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-01)
 
 ### ✨ New Features

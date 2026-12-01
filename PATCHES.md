@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.5** (`dev`) · **20 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.6** (`dev`) · **20 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -18,7 +18,7 @@
 | **Enable camera launch** | Enables the QR code camera function. |
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |
 | **Enable experimental features** | Adds feature flags for trick play, bookmarks, rotation and other hidden options. |
-| **Enable file logging** | Writes the app log to a file under the app external files directory (files/Logger). The app logs nowhere by default: file logging is off (IS_LOGING_TO_FILE) and no logcat listener is registered. For diagnosing the tuner service, storage and recording behaviour. |
+| **Enable file logging** | Turns the app logging on and writes it to a file under the app external files directory (files/Logger), as well as to logcat. Two off-switches are overridden: the release build hard-gates every Logger call behind BuildMode.isDebugBuild()=false (Logger.isLoggable is patched to always true), and file output is off unless IS_LOGING_TO_FILE=true. For diagnosing the tuner service, storage and recording behaviour. |
 | **Enable recording** | Enables recording UI and the tuner service recording path. |
 | **Fix recording storage detection** | Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()="", so the service reports 0 MB / 0 min for SD storage and never passes a root path to the native tuner library. Makes it report mounted and return the primary shared storage path (/storage/emulated/0). Experimental; use together with Grant storage permissions and grant the storage permission in Android settings. |
 | **Grant storage permissions** | Adds external storage permissions to the manifest so the tuner service can detect recording storage. Experimental: the app declares no storage permission and its SD mount check is stubbed, so this alone may not make recording work. The added permissions still have to be granted in Android settings. |

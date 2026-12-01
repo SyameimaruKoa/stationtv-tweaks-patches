@@ -1,3 +1,9 @@
+## [1.0.0-dev.10](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.9...v1.0.0-dev.10) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* initialize FS recording once per process in a fresh directory ([52bb2fd](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/52bb2fdf1ef788cc112b1daf84d22cf99b2cc807))
+
 ## [1.0.0-dev.9](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.8...v1.0.0-dev.9) (2026-12-01)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.9** (`dev`) · **21 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.10** (`dev`) · **21 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -21,7 +21,7 @@
 | **Enable experimental features** | Adds feature flags for trick play, bookmarks, rotation and other hidden options. |
 | **Enable file logging** | Turns the app logging on and writes it to a file under the app external files directory (files/Logger), as well as to logcat. Two off-switches are overridden: the release build hard-gates every Logger call behind BuildMode.isDebugBuild()=false (Logger.isLoggable is patched to always true), and file output is off unless IS_LOGING_TO_FILE=true. For diagnosing the tuner service, storage and recording behaviour. |
 | **Enable recording** | Enables recording UI and the tuner service recording path. |
-| **Fix recording storage detection** | Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()="", so the service never passes a root path to the native tuner library. Makes it report mounted and return the app-private internal files directory (/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files). Device logs showed the native FS recording initialization fails (setFsRootPath err=-1, getSdCardInfo returns null) for every path on the emulated shared storage volume (/storage/emulated/0 and the app-owned directory on it), so the recording target is moved to internal storage on a real filesystem. Experimental; use together with Enable recording. |
+| **Fix recording storage detection** | Un-stubs the SD mount checker and repairs the native FS recording initialization. Device logs showed: (1) this build hard-codes SdMountChecker.isSdMounted()=false and getSdPath()="", so no root path ever reaches the native tuner library; (2) the native FSInitialize rejects every path on the emulated shared storage volume, but accepts app-private internal storage; (3) a successful FSInitialize leaves on-disk state that makes every later FSInitialize call fail (err=-1) and poisons the native state, and the app calls setFsRootPath on every service connect. So this patch makes getSdPath() return a fresh dedicated subdirectory of the app-private files dir, and makes ControlInterface.setFsRootPath call the native initializer only once per process (later calls report success without touching native). Note: the memory-usage dialog may still show 0 MB because the native device-state query appears to be stubbed; judge by whether recording actually starts. Experimental; use together with Enable recording. |
 | **Grant storage permissions** | Adds external storage permissions to the manifest so the tuner service can detect recording storage. Experimental: the app declares no storage permission and its SD mount check is stubbed, so this alone may not make recording work. The added permissions still have to be granted in Android settings. |
 | **Ignore external display** | Reports that no external display is connected so playback keeps running. |
 | **Override config entries** | Writes user supplied key/value pairs into app_settings.dat.<br><sub>Options: Config entries</sub> |

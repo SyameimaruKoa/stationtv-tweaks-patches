@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* Update README patch list to match the current bundle ([6046343](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/6046343a466f089c3a6f0024c18663cd1b09578c))
+
 ## 1.0.0-dev.1 (2026-12-01)
 
 ### ✨ New Features

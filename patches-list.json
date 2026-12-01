@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.1",
+  "version": "1.0.0-dev.2",
   "patches": [
     {
       "name": "Allow dGuide cooperation",
@@ -74,35 +74,6 @@
       "name": "Block PIXELA transmissions",
       "description": "Stops viewing ranking and syslog transmissions to PIXELA servers.",
       "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
-          "name": "StationTV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1565C0",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.0028-r47276",
-              "versionCodes": {
-                "ARM64_V8A": 2847276
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Enable MiniTV",
-      "description": "Adds the MiniTV flag. The service is not declared in this build, so verify on device.",
-      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -248,6 +219,35 @@
       "name": "Enable recording",
       "description": "Enables recording UI and the tuner service recording path.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Grant storage permissions",
+      "description": "Adds external storage permissions to the manifest so the tuner service can detect recording storage. Experimental: the app declares no storage permission and its SD mount check is stubbed, so this alone may not make recording work. The added permissions still have to be granted in Android settings.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -490,64 +490,6 @@
       "name": "Shorten reception refresh",
       "description": "Shortens reception level refresh intervals.",
       "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
-          "name": "StationTV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1565C0",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.0028-r47276",
-              "versionCodes": {
-                "ARM64_V8A": 2847276
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Show antenna and sound settings",
-      "description": "Shows antenna and sound setting menus.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
-          "name": "StationTV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1565C0",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.0028-r47276",
-              "versionCodes": {
-                "ARM64_V8A": 2847276
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Skip first-run guides",
-      "description": "Marks first-run guides and dialogs as already shown.",
-      "default": true,
       "category": null,
       "compatiblePackages": [
         {

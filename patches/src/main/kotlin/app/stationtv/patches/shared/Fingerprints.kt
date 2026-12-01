@@ -74,69 +74,6 @@ object GetEnableGGuideCooperationFingerprint : Fingerprint(
     returnType = "Z"
 )
 
-object GetFirstOperationHistoryDialogFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getFirstOperationHistoryDialogFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetGestureGuideDialogShowFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getGestureGuideDialogShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetDremoteGuideDialogShowFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getDremoteGuideDialogShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetZoom1GuideDialogShowFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getZoom1GuideDialogShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetZoom2GuideDialogShowFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getZoom2GuideDialogShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetWalkthroughShowFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getWalkthroughShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetOnesegOnlyAlertShowFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getOnesegOnlyAlertShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetRecordingAlertShowFlagFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}LTSharedPreferences;",
-    name = "getRecordingAlertShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
-object GetStartupMessageShowFlagFingerprint : Fingerprint(
-    definingClass = "${COMMON}BaseSharedPreferences;",
-    name = "getStartupMessageShowFlag",
-    parameters = listOf("Landroid/content/Context;"),
-    returnType = "Z"
-)
-
 object AppGeneralSettingGetEnableRecordingFingerprint : Fingerprint(
     definingClass = "${FULL}AppGeneralSetting;",
     name = "getEnableRecording",

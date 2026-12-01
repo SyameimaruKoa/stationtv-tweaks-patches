@@ -5,15 +5,6 @@ import app.morphe.patcher.patch.stringsOption
 import app.stationtv.patches.shared.Constants.COMPATIBILITY_STATIONTV
 import app.stationtv.patches.shared.ConfigEditor
 
-val enableMiniTvPatch = patch(
-    name = "Enable MiniTV",
-    description = "Adds the MiniTV flag. The service is not declared in this build, so verify on device.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-    execute { ConfigEditor.edit("ENABLE_START_MINITV" to "true") }
-}
-
 val enableCameraLaunchPatch = patch(
     name = "Enable camera launch",
     description = "Enables the QR code camera function.",
@@ -21,20 +12,6 @@ val enableCameraLaunchPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
     execute { ConfigEditor.edit("ENABLE_LAUNCH_CAMERA" to "true") }
-}
-
-val showAntennaAndSoundSettingsPatch = patch(
-    name = "Show antenna and sound settings",
-    description = "Shows antenna and sound setting menus.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-    execute {
-        ConfigEditor.edit(
-            "ENABLE_ANTENNA_SETTING" to "true",
-            "ENABLE_SOUND_SETTING" to "true"
-        )
-    }
 }
 
 val shortenReceptionRefreshPatch = patch(

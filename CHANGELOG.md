@@ -1,3 +1,9 @@
+## [1.0.0-dev.5](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-01)
+
+### ✨ New Features
+
+* Add Enable file logging patch ([125584f](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/125584fd1a5fc855740a2e66da216fc0ff8f9343))
+
 ## [1.0.0-dev.4](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-01)
 
 ### ✨ New Features

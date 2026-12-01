@@ -2,6 +2,7 @@ package app.stationtv.patches.tweaks
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addFreeRegisters
 import app.stationtv.patches.shared.Constants.COMPATIBILITY_STATIONTV
 import app.stationtv.patches.shared.ControlInterfaceGetSdCardInfo2ArgFingerprint
 import app.stationtv.patches.shared.ControlInterfaceGetSdCardInfoFingerprint
@@ -22,57 +23,60 @@ import app.stationtv.patches.shared.ControlInterfaceGetSdCardInfoFingerprint
 //    full-seg slot, and both existence flags are set so setSdinfo() does not retry
 //    the native query forever.
 //
-// Register dance: the target methods only have 7-8 registers, but the SdCardInfo
-// ctor needs 13 consecutive registers for its /range invoke, so the patch first
-// grows the method to 22 registers. Growing moves the parameters to the top
-// (v18..v21 / v19..v21), so the checks read them there, the fabrication uses
-// v0..v17 as scratch, and the fall-through path copies the parameters back down
-// to v4..v7 where the original body expects them before falling through.
-private fun fabricateSmali(thisReg: Int, storageReg: Int, copyBlock: String): String = """
-    sget-object v0, Ljp/co/pixela/px02/AirTunerService/Message/StorageType;->EmbeddedStorage:Ljp/co/pixela/px02/AirTunerService/Message/StorageType;
-    if-ne v$storageReg, v0, :fabricate_do_copies
-    iget-wide v0, v$thisReg, Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;->NtInstance_:J
-    const-wide/16 v2, 0x0
-    cmp-long v0, v0, v2
-    if-eqz v0, :fabricate_do_copies
-    const-string v0, "/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files/fsrec"
-    new-instance v1, Ljava/io/File;
-    invoke-direct {v1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-    invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
-    move-result v1
-    new-instance v1, Landroid/os/StatFs;
-    invoke-direct {v1, v0}, Landroid/os/StatFs;-><init>(Ljava/lang/String;)V
-    invoke-virtual {v1}, Landroid/os/StatFs;->getAvailableBytes()J
-    move-result-wide v2
-    invoke-virtual {v1}, Landroid/os/StatFs;->getTotalBytes()J
-    move-result-wide v4
-    const-wide/16 v6, 0x400
-    div-long v8, v2, v6
-    div-long v10, v4, v6
-    const-wide/32 v12, 0xea60
-    div-long v14, v2, v12
-    const-wide/32 v12, 0x1cfde0
-    div-long v16, v2, v12
-    new-instance v0, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;
-    const/4 v1, 0x1
-    move-wide v2, v8
-    const-wide/16 v4, 0x0
-    move-wide v6, v14
-    const-wide/16 v8, 0x0
-    const/16 v12, 0x63
-    invoke-direct/range {v0 .. v12}, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;-><init>(ZJJJJJI)V
-    const/4 v1, 0x1
-    invoke-virtual {v0, v1}, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;->setOnesegInfo(Z)V
-    move-wide v1, v2
-    const-wide/16 v3, 0x0
-    move-wide v5, v16
-    const-wide/16 v7, 0x0
-    const/16 v9, 0x63
-    invoke-virtual/range {v0 .. v9}, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;->setFullsegInfo(JJJJI)V
-    return-object v0
-    :fabricate_do_copies
-$copyBlock
-    :fabricate_orig
+// Register handling: the target methods only have 7-8 registers, but the SdCardInfo
+// ctor needs 13 consecutive registers for its /range invoke. addFreeRegisters(24)
+// clones each method with 24 extra registers (v8.. are free) and prepends copies
+// that restore the parameters to their original registers (this = v4,
+// storageType = v5 in both overloads), so the prologue is inserted right after
+// those copies and the fall-through path needs no register fixups at all.
+// Wide moves use move-wide/from16 because plain move-wide only encodes 4-bit
+// registers and the scratch area lives above v15.
+private const val FABRICATE_SMALI = """
+    sget-object v8, Ljp/co/pixela/px02/AirTunerService/Message/StorageType;->EmbeddedStorage:Ljp/co/pixela/px02/AirTunerService/Message/StorageType;
+    if-ne v5, v8, :fabricate_skip
+    iget-wide v8, v4, Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;->NtInstance_:J
+    const-wide/16 v10, 0x0
+    cmp-long v8, v8, v10
+    if-eqz v8, :fabricate_skip
+    const-string v8, "/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files/fsrec"
+    new-instance v9, Ljava/io/File;
+    invoke-direct {v9, v8}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v9}, Ljava/io/File;->mkdirs()Z
+    move-result v9
+    new-instance v9, Landroid/os/StatFs;
+    invoke-direct {v9, v8}, Landroid/os/StatFs;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v9}, Landroid/os/StatFs;->getAvailableBytes()J
+    move-result-wide v10
+    invoke-virtual {v9}, Landroid/os/StatFs;->getTotalBytes()J
+    move-result-wide v12
+    const-wide/16 v14, 0x400
+    div-long v16, v10, v14
+    div-long v18, v12, v14
+    const-wide/32 v14, 0xea60
+    div-long v20, v10, v14
+    const-wide/32 v14, 0x1cfde0
+    div-long v22, v10, v14
+    move-wide/from16 v24, v22
+    move-wide/from16 v26, v20
+    new-instance v10, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;
+    const/4 v11, 0x1
+    move-wide/from16 v12, v16
+    const-wide/16 v14, 0x0
+    move-wide/from16 v16, v26
+    move-wide/from16 v20, v18
+    const-wide/16 v18, 0x0
+    const/16 v22, 0x63
+    invoke-direct/range {v10 .. v22}, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;-><init>(ZJJJJJI)V
+    move-wide/from16 v11, v12
+    const-wide/16 v13, 0x0
+    move-wide/from16 v15, v24
+    const-wide/16 v17, 0x0
+    const/16 v19, 0x63
+    invoke-virtual/range {v10 .. v19}, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;->setFullsegInfo(JJJJI)V
+    const/4 v11, 0x1
+    invoke-virtual {v10, v11}, Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;->setOnesegInfo(Z)V
+    return-object v10
+    :fabricate_skip
 """
 
 val fabricateSdCardInfoPatch = patch(
@@ -83,24 +87,13 @@ val fabricateSdCardInfoPatch = patch(
     compatibleWith(COMPATIBILITY_STATIONTV)
 
     execute {
-        // 3-arg overload: registers 8, ins 4 -> params move to v18..v21 after the bump.
         ControlInterfaceGetSdCardInfoFingerprint.method.apply {
-            implementation!!.registerCount = 22
-            addInstructions(0, fabricateSmali(18, 19, """
-                move-object v4, v18
-                move-object v5, v19
-                move v6, v20
-                move v7, v21
-            """.trimIndent()))
+            val (cloned, added) = addFreeRegisters(24)
+            cloned.addInstructions(added, FABRICATE_SMALI)
         }
-        // 2-arg overload: registers 7, ins 3 -> params move to v19..v21 after the bump.
         ControlInterfaceGetSdCardInfo2ArgFingerprint.method.apply {
-            implementation!!.registerCount = 22
-            addInstructions(0, fabricateSmali(19, 20, """
-                move-object v4, v19
-                move-object v5, v20
-                move v6, v21
-            """.trimIndent()))
+            val (cloned, added) = addFreeRegisters(24)
+            cloned.addInstructions(added, FABRICATE_SMALI)
         }
     }
 }

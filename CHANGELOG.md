@@ -1,3 +1,13 @@
+## [1.0.0-dev.12](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.11...v1.0.0-dev.12) (2026-12-01)
+
+### ✨ New Features
+
+* fabricate SdCardInfo from StatFs so recording can start ([35067dc](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/35067dcbfa58f45ecc9402f2bbe410070865fc95))
+
+### 🐛 Bug Fixes
+
+* use addFreeRegisters in Fabricate SD card info patch ([31f2213](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/31f2213c85c9841d228b9343a915ec1038012e1b))
+
 ## [1.0.0-dev.11](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.10...v1.0.0-dev.11) (2026-12-01)
 
 ### 🐛 Bug Fixes

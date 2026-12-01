@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.11",
+  "version": "1.0.0-dev.12",
   "patches": [
     {
       "name": "Allow dGuide cooperation",
@@ -306,6 +306,35 @@
       "name": "Enable recording",
       "description": "Enables recording UI and the tuner service recording path.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fabricate SD card info",
+      "description": "Returns real filesystem capacity as SdCardInfo when the native query returns null. Device logs showed ControlInterface.getSdCardInfo always returns null for EmbeddedStorage even though setFsRootPath succeeds (err=0 on every process): the native device-state query is stubbed in this build, so the record button's capacity check never passes and recording never starts (setSdinfo silently drops a null result). This patch builds a SdCardInfo from StatFs on the patched recording dir (available/total space, recordable seconds derived from the segment bitrates) so the capacity gate and the record-length dialog see real values. It only applies to EmbeddedStorage while the tuner is connected; other storage types fall through to the original code. Experimental; use together with Fix recording storage detection. Whether the native write path actually records is still to be verified on device.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

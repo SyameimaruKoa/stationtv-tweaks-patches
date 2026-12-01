@@ -1,3 +1,14 @@
+## [1.0.0-dev.3](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-01)
+
+### ✨ New Features
+
+* Add Disable web browser patch ([ae7d82f](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/ae7d82ffbd32c91ed521ce8e419d7c94baec319c))
+
+### 🐛 Bug Fixes
+
+* Correct appendChild lambda in storage permission patch ([cbf448d](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/cbf448d33f936e8beada20bd4ae854d1bebf2e59))
+* Rewrite storage permission patch with the binary XML API ([867d8a3](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/867d8a3703ee29607d7feada04940ed001de9f3d))
+
 ## [1.0.0-dev.2](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-01)
 
 ### 🐛 Bug Fixes

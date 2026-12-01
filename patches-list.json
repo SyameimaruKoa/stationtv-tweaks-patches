@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.2",
+  "version": "1.0.0-dev.3",
   "patches": [
     {
       "name": "Allow dGuide cooperation",
@@ -73,6 +73,35 @@
     {
       "name": "Block PIXELA transmissions",
       "description": "Stops viewing ranking and syslog transmissions to PIXELA servers.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
+          "name": "StationTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1565C0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0028-r47276",
+              "versionCodes": {
+                "ARM64_V8A": 2847276
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable web browser",
+      "description": "Disables the built-in web browser: hides the web button, removes the web browser settings and the split web view (ENABLE_WEB_BROWSER=false; the key is absent by default, which the app treats as enabled).",
       "default": true,
       "category": null,
       "compatiblePackages": [

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.2** (`dev`) · **17 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.3** (`dev`) · **18 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -13,6 +13,7 @@
 | **Allow dGuide cooperation** | Controls dGuide intent cooperation independently of PIXELA transmissions.<br><sub>Options: Allow dGuide cooperation</sub> |
 | **Allow screenshots** | Removes the FLAG_SECURE flag so playback screens can be captured. |
 | **Block PIXELA transmissions** | Stops viewing ranking and syslog transmissions to PIXELA servers. |
+| **Disable web browser** | Disables the built-in web browser: hides the web button, removes the web browser settings and the split web view (ENABLE_WEB_BROWSER=false; the key is absent by default, which the app treats as enabled). |
 | **Enable background playback by default** | Changes the initial background playback setting to on. |
 | **Enable camera launch** | Enables the QR code camera function. |
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |

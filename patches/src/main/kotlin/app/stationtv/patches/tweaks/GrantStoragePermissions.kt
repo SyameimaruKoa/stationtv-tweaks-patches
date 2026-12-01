@@ -1,9 +1,8 @@
 package app.stationtv.patches.tweaks
 
-import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.stationtv.patches.shared.Constants.COMPATIBILITY_STATIONTV
-import org.w3c.dom.Element
 
 val grantStoragePermissionsPatch = patch(
     name = "Grant storage permissions",
@@ -13,18 +12,18 @@ val grantStoragePermissionsPatch = patch(
     compatibleWith(COMPATIBILITY_STATIONTV)
 
     execute {
-        document("AndroidManifest.xml").use { manifestDocument ->
-            val manifest = manifestDocument.documentElement
-            val declared = manifest.getElementsByTagName("uses-permission").let { nodes ->
-                (0 until nodes.length).map { (nodes.item(it) as Element).getAttribute("android:name") }
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            val root = manifest.root
+            val declared = root.children("uses-permission").map { element ->
+                element.attribute("android:name")
             }
             listOf(
                 "android.permission.READ_EXTERNAL_STORAGE",
                 "android.permission.WRITE_EXTERNAL_STORAGE"
             ).filter { it !in declared }.forEach { permission ->
-                val element = manifestDocument.createElement("uses-permission")
-                element.setAttribute("android:name", permission)
-                manifest.appendChild(element)
+                root.appendChild("uses-permission") { element ->
+                    element.setAttribute("android:name", permission)
+                }
             }
         }
     }

@@ -85,3 +85,15 @@ object AppSettingLoaderGetEnableRecordingFingerprint : Fingerprint(
     name = "getEnableRecording",
     returnType = "Z"
 )
+
+object SdMountCheckerIsSdMountedFingerprint : Fingerprint(
+    definingClass = "${SERVICE}SdMountChecker;",
+    name = "isSdMounted",
+    returnType = "Z"
+)
+
+object SdMountCheckerGetSdPathFingerprint : Fingerprint(
+    definingClass = "${SERVICE}SdMountChecker;",
+    name = "getSdPath",
+    returnType = "Ljava/lang/String;"
+)

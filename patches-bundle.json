@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T09:07:55",
-  "description": "## [1.0.0-dev.6](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* Make Enable file logging un-gate the release logger ([56578ee](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/56578ee0916ce6221aec7f9e801ab636c295b444))",
-  "download_url": "https://github.com/SyameimaruKoa/stationtv-tweaks-patches/releases/download/v1.0.0-dev.6/patches-1.0.0-dev.6.mpp",
+  "created_at": "2026-12-01T09:25:49",
+  "description": "## [1.0.0-dev.7](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-01)\n\n### 🐛 Bug Fixes\n\n* point recording storage at the app-owned external files directory ([22b570b](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/22b570b9d8b05e1d7e65e3104f8edf978a141109))",
+  "download_url": "https://github.com/SyameimaruKoa/stationtv-tweaks-patches/releases/download/v1.0.0-dev.7/patches-1.0.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.6"
+  "version": "1.0.0-dev.7"
 }

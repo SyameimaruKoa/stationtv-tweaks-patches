@@ -1,7 +1,7 @@
 {
-  "created_at": "",
-  "description": "",
-  "download_url": "",
+  "created_at": "2026-12-01T04:56:03",
+  "description": "## 1.0.0-dev.1 (2026-12-01)\n\n### ✨ New Features\n\n* Add StationTV patch bundle ([a9d3b8b](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/a9d3b8bd9ebd5777052445912cbcb8e0d84c6da5))",
+  "download_url": "https://github.com/SyameimaruKoa/stationtv-tweaks-patches/releases/download/v1.0.0-dev.1/patches-1.0.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": ""
+  "version": "1.0.0-dev.1"
 }

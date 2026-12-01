@@ -1,3 +1,9 @@
+## [1.0.0-dev.8](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.7...v1.0.0-dev.8) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* move recording storage target to app-private internal storage ([33c82f2](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/33c82f29d41eb8ea8797f643c10608035c9a48fb))
+
 ## [1.0.0-dev.7](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-01)
 
 ### 🐛 Bug Fixes

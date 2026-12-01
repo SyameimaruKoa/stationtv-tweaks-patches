@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.7",
+  "version": "1.0.0-dev.8",
   "patches": [
     {
       "name": "Allow dGuide cooperation",
@@ -304,7 +304,7 @@
     },
     {
       "name": "Fix recording storage detection",
-      "description": "Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()=\"\", so the service never passes a root path to the native tuner library. Makes it report mounted and return the app-specific external files directory (/storage/emulated/0/Android/data/jp.pixela.px02.stationtv.localtuner.full.app/files), which the app can always write without any permission. Device logs showed the shared storage root /storage/emulated/0 is accepted by setSdRootPath (err=0) but the FS recording initialization fails there (setFsRootPath err=-1, getSdCardInfo returns null), so the recording target is moved into the app-owned directory. Experimental; use together with Enable recording.",
+      "description": "Un-stubs the SD mount checker: this build hard-codes isSdMounted()=false and getSdPath()=\"\", so the service never passes a root path to the native tuner library. Makes it report mounted and return the app-private internal files directory (/data/user/0/jp.pixela.px02.stationtv.localtuner.full.app/files). Device logs showed the native FS recording initialization fails (setFsRootPath err=-1, getSdCardInfo returns null) for every path on the emulated shared storage volume (/storage/emulated/0 and the app-owned directory on it), so the recording target is moved to internal storage on a real filesystem. Experimental; use together with Enable recording.",
       "default": false,
       "category": null,
       "compatiblePackages": [

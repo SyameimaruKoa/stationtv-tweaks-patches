@@ -20,7 +20,6 @@ Default on:
 - Block PIXELA transmissions
 - Allow dGuide cooperation (Morphe option toggle, default on)
 - Enable recording
-- Disable web browser
 
 Implemented but default off (enable any time in Expert mode):
 
@@ -35,6 +34,7 @@ Implemented but default off (enable any time in Expert mode):
 - Override config entries
 - Retain original signature
 - Grant storage permissions (experimental)
+- Fix recording storage detection (experimental)
 
 ## Build
 

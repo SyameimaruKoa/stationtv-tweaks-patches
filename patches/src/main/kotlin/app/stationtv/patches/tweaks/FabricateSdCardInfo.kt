@@ -28,16 +28,21 @@ import app.stationtv.patches.shared.ControlInterfaceGetSdCardInfoFingerprint
 // clones each method with 24 extra registers and prepends copies that restore the
 // parameters to their original registers (this = v4, storageType = v5).
 //
-// The prologue is inserted at index 0 of the clone, BEFORE those copies, and reads
-// the parameters from their pre-copy registers (this/storageType are the first two
-// parameter registers of the clone). This placement is load-bearing: labels inside
-// a snippet inserted at a nonzero index resolve short by exactly the insertion
-// offset in the Morphe patcher (measured on the dev.13 output: both skip branches
-// targeted code unit 92 while the label sat at 98/100, landing mid-instruction /
-// on an invoke whose receiver register was still undefined, so ART rejected the
-// whole class with a VerifyError). At index 0 the label resolution is exact.
-// The scratch area is v8..v27, which is entirely free before the copies run, and
-// the parameter registers (v28+) are never written by the prologue.
+// The prologue is inserted at index 0 of the clone, BEFORE those copies. This
+// placement is load-bearing: labels inside a snippet inserted at a nonzero index
+// resolve short by exactly the insertion offset in the Morphe patcher (measured
+// on the dev.13 output: both skip branches targeted code unit 92 while the label
+// sat at 98/100, landing mid-instruction / on an invoke whose receiver register
+// was still undefined, so ART rejected the whole class with a VerifyError).
+// At index 0 the label resolution is exact.
+// At index 0 the parameters still sit in their pre-copy registers (v28+), which
+// the 4-bit register formats used by if-ne and iget-wide cannot encode - and the
+// Morphe assembler silently DROPS such instructions instead of failing (measured
+// on the dev.14 output: both were missing and the method came out 4 code units
+// short). So the prologue first copies this/storageType down to v4/v5 with
+// move-object/from16 (16-bit format) and then works exactly like the original
+// body expects. The scratch area is v8..v27, entirely free before the copies
+// run, and the parameter registers (v28+) are never written by the prologue.
 // Wide moves use move-wide/from16 because plain move-wide only encodes 4-bit
 // registers and the scratch area lives above v15.
 //
@@ -46,9 +51,11 @@ import app.stationtv.patches.shared.ControlInterfaceGetSdCardInfoFingerprint
 // a long result on the other; execution then falls into the parameter copies and
 // the original body.
 private fun fabricateSmali(thisReg: Int, typeReg: Int) = """
+    move-object/from16 v4, v$thisReg
+    move-object/from16 v5, v$typeReg
     sget-object v8, Ljp/co/pixela/px02/AirTunerService/Message/StorageType;->EmbeddedStorage:Ljp/co/pixela/px02/AirTunerService/Message/StorageType;
-    if-ne v$typeReg, v8, :fabricate_skip
-    iget-wide v8, v$thisReg, Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;->NtInstance_:J
+    if-ne v5, v8, :fabricate_skip
+    iget-wide v8, v4, Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;->NtInstance_:J
     const-wide/16 v10, 0x0
     cmp-long v8, v8, v10
     if-eqz v8, :fabricate_skip

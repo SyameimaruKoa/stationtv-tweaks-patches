@@ -85,12 +85,6 @@ object LoggerIsLoggableFingerprint : Fingerprint(
     returnType = "Z"
 )
 
-object AudioOutputManagerAudioFocusFingerprint : Fingerprint(
-    definingClass = "${CUSTOM}AudioOutputManager;",
-    name = "audioFocus",
-    parameters = listOf(),
-    returnType = "Z"
-)
 
 
 

@@ -7,15 +7,6 @@ import app.stationtv.patches.shared.Constants.COMPATIBILITY_STATIONTV
 import app.stationtv.patches.shared.LoggerIsLoggableFingerprint
 import app.stationtv.patches.shared.ConfigEditor
 
-val enableCameraLaunchPatch = patch(
-    name = "Enable camera launch",
-    description = "Enables the QR code camera function.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-    execute { ConfigEditor.edit("ENABLE_LAUNCH_CAMERA" to "true") }
-}
-
 val shortenReceptionRefreshPatch = patch(
     name = "Shorten reception refresh",
     description = "Shortens reception level refresh intervals.",

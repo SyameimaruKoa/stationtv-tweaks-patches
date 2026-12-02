@@ -74,29 +74,9 @@ object GetEnableGGuideCooperationFingerprint : Fingerprint(
     returnType = "Z"
 )
 
-object AppGeneralSettingGetEnableRecordingFingerprint : Fingerprint(
-    definingClass = "${FULL}AppGeneralSetting;",
-    name = "getEnableRecording",
-    returnType = "Z"
-)
 
-object AppSettingLoaderGetEnableRecordingFingerprint : Fingerprint(
-    definingClass = "${SERVICE}AppSettingLoader;",
-    name = "getEnableRecording",
-    returnType = "Z"
-)
 
-object SdMountCheckerIsSdMountedFingerprint : Fingerprint(
-    definingClass = "${SERVICE}SdMountChecker;",
-    name = "isSdMounted",
-    returnType = "Z"
-)
 
-object SdMountCheckerGetSdPathFingerprint : Fingerprint(
-    definingClass = "${SERVICE}SdMountChecker;",
-    name = "getSdPath",
-    returnType = "Ljava/lang/String;"
-)
 
 object LoggerIsLoggableFingerprint : Fingerprint(
     definingClass = "Ljp/pixela/px02/stationtv/commonLib/android/log/Logger;",
@@ -112,30 +92,5 @@ object AudioOutputManagerAudioFocusFingerprint : Fingerprint(
     returnType = "Z"
 )
 
-object ControlInterfaceSetFsRootPathFingerprint : Fingerprint(
-    definingClass = "Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;",
-    name = "setFsRootPath",
-    parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
-    returnType = "I"
-)
 
-object ControlInterfaceGetSdCardInfoFingerprint : Fingerprint(
-    definingClass = "Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;",
-    name = "getSdCardInfo",
-    parameters = listOf(
-        "Ljp/co/pixela/px02/AirTunerService/Message/StorageType;",
-        "Z",
-        "Z"
-    ),
-    returnType = "Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;"
-)
 
-object ControlInterfaceGetSdCardInfo2ArgFingerprint : Fingerprint(
-    definingClass = "Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;",
-    name = "getSdCardInfo",
-    parameters = listOf(
-        "Ljp/co/pixela/px02/AirTunerService/Message/StorageType;",
-        "Z"
-    ),
-    returnType = "Ljp/co/pixela/px02/AirTunerService/Message/SdCardInfo;"
-)

@@ -4,6 +4,12 @@
 
 * Remove 3 patches, default debug displays on, add Disable reservation background services ([eea16b8](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/eea16b8eca08704d628ed3140dd347b25a224397))
 
+## [1.0.0-dev.23](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.22...v1.0.0-dev.23) (2026-12-02)
+
+### ✨ New Features
+
+* Remove 3 patches, default debug displays on, add Disable reservation background services ([eea16b8](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/eea16b8eca08704d628ed3140dd347b25a224397))
+
 ## [1.0.0-dev.22](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.21...v1.0.0-dev.22) (2026-12-02)
 
 ### ✨ New Features

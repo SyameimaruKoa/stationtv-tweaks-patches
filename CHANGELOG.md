@@ -1,3 +1,9 @@
+## [1.0.0-dev.14](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.13...v1.0.0-dev.14) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* insert Fabricate prologue at index 0 so its skip label resolves correctly ([0045f73](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/0045f739c9c1772a542711b47ea5847f2ff2dab2))
+
 ## [1.0.0-dev.13](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.12...v1.0.0-dev.13) (2026-12-02)
 
 ### 🐛 Bug Fixes

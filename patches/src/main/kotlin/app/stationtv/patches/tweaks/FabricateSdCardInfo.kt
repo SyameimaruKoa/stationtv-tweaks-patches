@@ -25,24 +25,30 @@ import app.stationtv.patches.shared.ControlInterfaceGetSdCardInfoFingerprint
 //
 // Register handling: the target methods only have 7-8 registers, but the SdCardInfo
 // ctor needs 13 consecutive registers for its /range invoke. addFreeRegisters(24)
-// clones each method with 24 extra registers (v8.. are free) and prepends copies
-// that restore the parameters to their original registers (this = v4,
-// storageType = v5 in both overloads), so the prologue is inserted right after
-// those copies and the fall-through path needs no register fixups at all.
+// clones each method with 24 extra registers and prepends copies that restore the
+// parameters to their original registers (this = v4, storageType = v5).
+//
+// The prologue is inserted at index 0 of the clone, BEFORE those copies, and reads
+// the parameters from their pre-copy registers (this/storageType are the first two
+// parameter registers of the clone). This placement is load-bearing: labels inside
+// a snippet inserted at a nonzero index resolve short by exactly the insertion
+// offset in the Morphe patcher (measured on the dev.13 output: both skip branches
+// targeted code unit 92 while the label sat at 98/100, landing mid-instruction /
+// on an invoke whose receiver register was still undefined, so ART rejected the
+// whole class with a VerifyError). At index 0 the label resolution is exact.
+// The scratch area is v8..v27, which is entirely free before the copies run, and
+// the parameter registers (v28+) are never written by the prologue.
 // Wide moves use move-wide/from16 because plain move-wide only encodes 4-bit
 // registers and the scratch area lives above v15.
 //
-// The skip label must NOT be the last line of the snippet: in dev.12 it was, and
-// it resolved into the middle of the inserted block, so the branch path reached
-// an invoke on an undefined register and ART rejected the whole class with a
-// VerifyError at load time. The trailing const gives the label a concrete
-// instruction to attach to (it then falls through to the original body) and
-// normalizes v8, which holds a reference on one branch path and a long on the
-// other.
-private const val FABRICATE_SMALI = """
+// The trailing const after the skip label gives the label a concrete instruction
+// to attach to and normalizes v8, which holds a reference on one branch path and
+// a long result on the other; execution then falls into the parameter copies and
+// the original body.
+private fun fabricateSmali(thisReg: Int, typeReg: Int) = """
     sget-object v8, Ljp/co/pixela/px02/AirTunerService/Message/StorageType;->EmbeddedStorage:Ljp/co/pixela/px02/AirTunerService/Message/StorageType;
-    if-ne v5, v8, :fabricate_skip
-    iget-wide v8, v4, Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;->NtInstance_:J
+    if-ne v$typeReg, v8, :fabricate_skip
+    iget-wide v8, v$thisReg, Ljp/co/pixela/px02/AirTunerService/custom/ControlInterface;->NtInstance_:J
     const-wide/16 v10, 0x0
     cmp-long v8, v8, v10
     if-eqz v8, :fabricate_skip
@@ -98,11 +104,16 @@ val fabricateSdCardInfoPatch = patch(
     execute {
         ControlInterfaceGetSdCardInfoFingerprint.method.apply {
             val (cloned, added) = addFreeRegisters(24)
-            cloned.addInstructions(added, FABRICATE_SMALI)
+            // The clone's parameter registers start at registerCount - added
+            // (one copy per parameter register; all parameters of these methods
+            // are single-width). this is the first, storageType the second.
+            val thisReg = cloned.implementation!!.registerCount - added
+            cloned.addInstructions(0, fabricateSmali(thisReg, thisReg + 1))
         }
         ControlInterfaceGetSdCardInfo2ArgFingerprint.method.apply {
             val (cloned, added) = addFreeRegisters(24)
-            cloned.addInstructions(added, FABRICATE_SMALI)
+            val thisReg = cloned.implementation!!.registerCount - added
+            cloned.addInstructions(0, fabricateSmali(thisReg, thisReg + 1))
         }
     }
 }

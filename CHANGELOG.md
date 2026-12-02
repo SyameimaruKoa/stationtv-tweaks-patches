@@ -1,3 +1,9 @@
+## [1.0.0-dev.18](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.17...v1.0.0-dev.18) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* remove Replace web pages patch, default Shorten reception refresh on ([cfb32b6](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/cfb32b6e120fea6fafdbbcb767ecd8fff1f5a629))
+
 ## [1.0.0-dev.17](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.16...v1.0.0-dev.17) (2026-12-02)
 
 ### 🐛 Bug Fixes

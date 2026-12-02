@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.17** (`dev`) · **18 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.18** (`dev`) · **17 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -25,7 +25,6 @@
 | **Relax reception thresholds** | Lowers the signal levels required for fullseg playback. |
 | **Relax shutdown limits** | Relaxes battery, memory and tuner timeout limits. |
 | **Relax while-watching restrictions** | Keeps TV volume control active when other audio is playing. |
-| **Replace web pages** | Replaces the in-app web top page and Google search with a blank page. |
 | **Retain original signature** | Keeps the original signature blocks for apps that read their own certificate. |
 | **Shorten reception refresh** | Shortens reception level refresh intervals. |
 

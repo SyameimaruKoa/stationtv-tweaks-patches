@@ -19,7 +19,7 @@ val enableCameraLaunchPatch = patch(
 val shortenReceptionRefreshPatch = patch(
     name = "Shorten reception refresh",
     description = "Shortens reception level refresh intervals.",
-    default = false
+    default = true
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
     execute {
@@ -99,20 +99,6 @@ val enableDebugDisplaysPatch = patch(
             "ANTENNA_INTENSITY_DEBUG_MODE" to "1",
             "DEBUG_FULLSEG_AVAILABLE" to "true",
             "DEBUG_NATIVE_SETTING" to "true"
-        )
-    }
-}
-
-val replaceWebPagesPatch = patch(
-    name = "Replace web pages",
-    description = "Replaces the in-app web top page and Google search with a blank page.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-    execute {
-        ConfigEditor.edit("WEB_TOP_PAGE_URL" to "about:blank")
-        app.morphe.patcher.patch.replaceStrings(
-            app.morphe.patcher.string("https://www.google.co.jp/search?q=%s") to "about:blank"
         )
     }
 }

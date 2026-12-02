@@ -9,7 +9,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 val dontStealAudioFocusPatch = patch(
     name = "Don't steal audio focus",
-    description = "Every screen of the app requests AUDIOFOCUS_GAIN when its window gains focus (BaseActivity.onWindowFocusChanged -> AudioOutputManager.audioFocus), which stops music playing in other apps as soon as the app is opened. This replaces the AudioManager.requestAudioFocus call inside audioFocus() with a constant AUDIOFOCUS_REQUEST_GRANTED result, so the app behaves as if focus had been granted (its post-focus actions and unmute still run) but other apps are never interrupted. Trade-off: the app no longer receives audio focus loss events, so it does not auto-mute when another app takes focus. Experimental.",
+    description = "Prevents the app from taking audio focus and stopping other apps' music. Experimental.",
     default = false
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)

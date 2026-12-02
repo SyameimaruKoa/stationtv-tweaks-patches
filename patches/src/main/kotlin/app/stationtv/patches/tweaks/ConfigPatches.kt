@@ -127,7 +127,7 @@ val genericConfigOverridePatch = patch(
     val entries by stringsOption(
         key = "Config entries",
         default = emptyList(),
-        description = "One KEY=VALUE per entry. Only missing keys are added; existing values are replaced."
+        description = "One KEY=VALUE per entry; missing keys are added, existing values replaced."
     )
 
     execute {
@@ -141,7 +141,7 @@ val genericConfigOverridePatch = patch(
 
 val disableWebBrowserPatch = patch(
     name = "Disable web browser",
-    description = "Disables the built-in web browser: hides the web button, removes the web browser settings and the split web view (ENABLE_WEB_BROWSER=false; the key is absent by default, which the app treats as enabled).",
+    description = "Disables the built-in web browser (button, settings and split view).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
@@ -150,7 +150,7 @@ val disableWebBrowserPatch = patch(
 
 val enableFileLoggingPatch = patch(
     name = "Enable file logging",
-    description = "Turns the app logging on and writes it to a file under the app external files directory (files/Logger), as well as to logcat. Two off-switches are overridden: the release build hard-gates every Logger call behind BuildMode.isDebugBuild()=false (Logger.isLoggable is patched to always true), and file output is off unless IS_LOGING_TO_FILE=true. For diagnosing the tuner service, storage and recording behaviour.",
+    description = "Forces app logging on and writes logs to files/Logger.",
     default = false
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)

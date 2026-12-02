@@ -1,3 +1,9 @@
+## [1.0.0-dev.22](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.21...v1.0.0-dev.22) (2026-12-02)
+
+### ✨ New Features
+
+* Clarify setting descriptions - state actual differences for device-unique settings and video decode ([293cfd1](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/293cfd1de0aab5c274a7589b7f9d14b83f8856f0))
+
 ## [1.0.0-dev.21](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.20...v1.0.0-dev.21) (2026-12-02)
 
 ### ✨ New Features

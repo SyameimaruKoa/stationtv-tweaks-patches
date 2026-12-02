@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T03:10:32",
-  "description": "## [1.0.0-dev.14](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.13...v1.0.0-dev.14) (2026-12-02)\n\n### 🐛 Bug Fixes\n\n* insert Fabricate prologue at index 0 so its skip label resolves correctly ([0045f73](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/0045f739c9c1772a542711b47ea5847f2ff2dab2))",
-  "download_url": "https://github.com/SyameimaruKoa/stationtv-tweaks-patches/releases/download/v1.0.0-dev.14/patches-1.0.0-dev.14.mpp",
+  "created_at": "2026-12-02T03:33:38",
+  "description": "## [1.0.0-dev.15](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.14...v1.0.0-dev.15) (2026-12-02)\n\n### 🐛 Bug Fixes\n\n* copy params to low registers before Fabricate guard checks ([fa0f4ca](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/fa0f4ca977f0eb759f5d8af286019e651030da1b))",
+  "download_url": "https://github.com/SyameimaruKoa/stationtv-tweaks-patches/releases/download/v1.0.0-dev.15/patches-1.0.0-dev.15.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.14"
+  "version": "1.0.0-dev.15"
 }

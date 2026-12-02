@@ -36,39 +36,10 @@ val relaxBatteryMemoryAndTunerTimeoutsPatch = patch(
     }
 }
 
-val enableBackgroundPlayByDefaultPatch = patch(
-    name = "Enable background playback by default",
-    description = "Changes the initial background playback setting to on.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-    execute { ConfigEditor.edit("DEFAULT_BACKGROUND_PLAY" to "true") }
-}
-
-val enableExperimentalFeaturesPatch = patch(
-    name = "Enable experimental features",
-    description = "Adds feature flags for trick play, bookmarks, rotation and other hidden options.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-    execute {
-        ConfigEditor.edit(
-            "ENABLE_TRICK_PLAY_IN_FULLSEG_MODE" to "true",
-            "ENABLE_BOOKMARK" to "true",
-            "ENABLE_VIDEO_SMOOTH" to "true",
-            "ENABLE_AUTO_ROTATE_SCREEN" to "true",
-            "ENABLE_APP_EXIT_ON_STOP" to "false",
-            "ENABLE_FIXED_ONESEG_MODE_SETTING" to "false",
-            "ENABLE_EVENT_RESERVATION_TRACKING" to "true",
-            "ENABLE_POWER_SAVE_MUTE" to "false"
-        )
-    }
-}
-
 val enableDebugDisplaysPatch = patch(
     name = "Enable debug displays",
     description = "Shows antenna intensity and fullseg debug information.",
-    default = false
+    default = true
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
     execute {
@@ -77,28 +48,6 @@ val enableDebugDisplaysPatch = patch(
             "DEBUG_FULLSEG_AVAILABLE" to "true",
             "DEBUG_NATIVE_SETTING" to "true"
         )
-    }
-}
-
-val genericConfigOverridePatch = patch(
-    name = "Override config entries",
-    description = "Writes user supplied key/value pairs into app_settings.dat.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-
-    val entries by stringsOption(
-        key = "Config entries",
-        default = emptyList(),
-        description = "One KEY=VALUE per entry; missing keys are added, existing values replaced."
-    )
-
-    execute {
-        val pairs = (entries ?: emptyList()).mapNotNull { entry ->
-            val index = entry.indexOf('=')
-            if (index <= 0) null else entry.substring(0, index).trim() to entry.substring(index + 1).trim()
-        }
-        if (pairs.isNotEmpty()) ConfigEditor.edit(*pairs.toTypedArray())
     }
 }
 

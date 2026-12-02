@@ -85,6 +85,9 @@ object LoggerIsLoggableFingerprint : Fingerprint(
     returnType = "Z"
 )
 
-
-
-
+object ReservationReceiverOnReceiveFingerprint : Fingerprint(
+    definingClass = "${FULL}services/reservation/receivers/ReservationReceiver;",
+    name = "onReceive",
+    parameters = listOf("Landroid/content/Context;", "Landroid/content/Intent;"),
+    returnType = "V"
+)

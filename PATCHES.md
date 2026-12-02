@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.20** (`dev`) · **14 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.21** (`dev`) · **15 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -13,6 +13,7 @@
 | **Allow dGuide cooperation** | Controls dGuide intent cooperation independently of PIXELA transmissions.<br><sub>Options: Allow dGuide cooperation</sub> |
 | **Allow screenshots** | Removes the FLAG_SECURE flag so playback screens can be captured. |
 | **Block PIXELA transmissions** | Stops viewing ranking and syslog transmissions to PIXELA servers. |
+| **Clarify setting descriptions** | Rewrites unclear stock setting descriptions and labels in plain Japanese. |
 | **Disable web browser** | Disables the built-in web browser (button, settings and split view). |
 | **Enable background playback by default** | Changes the initial background playback setting to on. |
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |

@@ -1,3 +1,9 @@
+## [1.0.0-dev.21](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.20...v1.0.0-dev.21) (2026-12-02)
+
+### ✨ New Features
+
+* add Clarify setting descriptions patch ([5428a76](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/5428a769d615bcbe4e10fa0d9dfcf78853d0eeed))
+
 ## [1.0.0-dev.20](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.19...v1.0.0-dev.20) (2026-12-02)
 
 ### 🐛 Bug Fixes

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.22** (`dev`) · **15 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.23** (`dev`) · **13 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -14,13 +14,11 @@
 | **Allow screenshots** | Removes the FLAG_SECURE flag so playback screens can be captured. |
 | **Block PIXELA transmissions** | Stops viewing ranking and syslog transmissions to PIXELA servers. |
 | **Clarify setting descriptions** | Rewrites unclear stock setting descriptions and labels in plain Japanese. |
+| **Disable reservation background services** | Stops the reservation receiver so the app does not start resident processes at boot. |
 | **Disable web browser** | Disables the built-in web browser (button, settings and split view). |
-| **Enable background playback by default** | Changes the initial background playback setting to on. |
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |
-| **Enable experimental features** | Adds feature flags for trick play, bookmarks, rotation and other hidden options. |
 | **Enable file logging** | Forces app logging on and writes logs to files/Logger. |
 | **Ignore external display** | Reports that no external display is connected so playback keeps running. |
-| **Override config entries** | Writes user supplied key/value pairs into app_settings.dat.<br><sub>Options: Config entries</sub> |
 | **Relax shutdown limits** | Relaxes battery, memory and tuner timeout limits. |
 | **Relax while-watching restrictions** | Keeps TV volume control active when other audio is playing. |
 | **Retain original signature** | Keeps the original signature blocks for apps that read their own certificate. |

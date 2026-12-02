@@ -21,20 +21,6 @@ val shortenReceptionRefreshPatch = patch(
     }
 }
 
-val relaxReceptionThresholdsPatch = patch(
-    name = "Relax reception thresholds",
-    description = "Lowers the signal levels required for fullseg playback.",
-    default = false
-) {
-    compatibleWith(COMPATIBILITY_STATIONTV)
-    execute {
-        ConfigEditor.edit(
-            "RECEPTION_AVAILABLE_FULLSEG_LEVEL_WHEN_ONESEG" to "40",
-            "RECEPTION_MINIMUM_LEVEL_FOR_FULLSEG" to "1"
-        )
-    }
-}
-
 val relaxBatteryMemoryAndTunerTimeoutsPatch = patch(
     name = "Relax shutdown limits",
     description = "Relaxes battery, memory and tuner timeout limits.",

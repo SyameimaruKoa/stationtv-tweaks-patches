@@ -1,3 +1,9 @@
+## [1.0.0-dev.16](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.15...v1.0.0-dev.16) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* remove recording patches - PX01 native recording engine is a stub ([3800f65](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/3800f654051a87afc2cb4ecc85cc93611fb54ecd))
+
 ## [1.0.0-dev.15](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.14...v1.0.0-dev.15) (2026-12-02)
 
 ### 🐛 Bug Fixes

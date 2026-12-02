@@ -1,3 +1,9 @@
+## [1.0.0-dev.17](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.16...v1.0.0-dev.17) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* remove Grant storage permissions patch and shorten descriptions ([4a30d03](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/4a30d0323286455cdcac54a95d2f3b5aa4aa55b1))
+
 ## [1.0.0-dev.16](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.15...v1.0.0-dev.16) (2026-12-02)
 
 ### 🐛 Bug Fixes

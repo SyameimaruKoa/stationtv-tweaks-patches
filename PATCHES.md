@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.16** (`dev`) · **19 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.17** (`dev`) · **18 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -13,14 +13,13 @@
 | **Allow dGuide cooperation** | Controls dGuide intent cooperation independently of PIXELA transmissions.<br><sub>Options: Allow dGuide cooperation</sub> |
 | **Allow screenshots** | Removes the FLAG_SECURE flag so playback screens can be captured. |
 | **Block PIXELA transmissions** | Stops viewing ranking and syslog transmissions to PIXELA servers. |
-| **Disable web browser** | Disables the built-in web browser: hides the web button, removes the web browser settings and the split web view (ENABLE_WEB_BROWSER=false; the key is absent by default, which the app treats as enabled). |
-| **Don't steal audio focus** | Every screen of the app requests AUDIOFOCUS_GAIN when its window gains focus (BaseActivity.onWindowFocusChanged -&gt; AudioOutputManager.audioFocus), which stops music playing in other apps as soon as the app is opened. This replaces the AudioManager.requestAudioFocus call inside audioFocus() with a constant AUDIOFOCUS_REQUEST_GRANTED result, so the app behaves as if focus had been granted (its post-focus actions and unmute still run) but other apps are never interrupted. Trade-off: the app no longer receives audio focus loss events, so it does not auto-mute when another app takes focus. Experimental. |
+| **Disable web browser** | Disables the built-in web browser (button, settings and split view). |
+| **Don't steal audio focus** | Prevents the app from taking audio focus and stopping other apps' music. Experimental. |
 | **Enable background playback by default** | Changes the initial background playback setting to on. |
 | **Enable camera launch** | Enables the QR code camera function. |
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |
 | **Enable experimental features** | Adds feature flags for trick play, bookmarks, rotation and other hidden options. |
-| **Enable file logging** | Turns the app logging on and writes it to a file under the app external files directory (files/Logger), as well as to logcat. Two off-switches are overridden: the release build hard-gates every Logger call behind BuildMode.isDebugBuild()=false (Logger.isLoggable is patched to always true), and file output is off unless IS_LOGING_TO_FILE=true. For diagnosing the tuner service, storage and recording behaviour. |
-| **Grant storage permissions** | Adds external storage permissions to the manifest so the tuner service can detect recording storage. Experimental: the app declares no storage permission and its SD mount check is stubbed, so this alone may not make recording work. The added permissions still have to be granted in Android settings. |
+| **Enable file logging** | Forces app logging on and writes logs to files/Logger. |
 | **Ignore external display** | Reports that no external display is connected so playback keeps running. |
 | **Override config entries** | Writes user supplied key/value pairs into app_settings.dat.<br><sub>Options: Config entries</sub> |
 | **Relax reception thresholds** | Lowers the signal levels required for fullseg playback. |

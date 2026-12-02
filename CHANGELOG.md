@@ -1,3 +1,9 @@
+## [1.0.0-dev.15](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.14...v1.0.0-dev.15) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* copy params to low registers before Fabricate guard checks ([fa0f4ca](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/fa0f4ca977f0eb759f5d8af286019e651030da1b))
+
 ## [1.0.0-dev.14](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.13...v1.0.0-dev.14) (2026-12-02)
 
 ### 🐛 Bug Fixes

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.18",
+  "version": "1.0.0-dev.19",
   "patches": [
     {
       "name": "Allow dGuide cooperation",
@@ -129,66 +129,8 @@
       "options": []
     },
     {
-      "name": "Don't steal audio focus",
-      "description": "Prevents the app from taking audio focus and stopping other apps' music. Experimental.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
-          "name": "StationTV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1565C0",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.0028-r47276",
-              "versionCodes": {
-                "ARM64_V8A": 2847276
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Enable background playback by default",
       "description": "Changes the initial background playback setting to on.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
-          "name": "StationTV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1565C0",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.0028-r47276",
-              "versionCodes": {
-                "ARM64_V8A": 2847276
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Enable camera launch",
-      "description": "Enables the QR code camera function.",
       "default": false,
       "category": null,
       "compatiblePackages": [

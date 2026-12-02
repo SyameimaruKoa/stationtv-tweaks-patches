@@ -1,3 +1,9 @@
+## [1.0.0-dev.19](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.18...v1.0.0-dev.19) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* remove Dont steal audio focus and Enable camera launch patches ([0e742cb](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/0e742cbdbcb80bd0397ecb96f558ae2aa775dfe9))
+
 ## [1.0.0-dev.18](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.17...v1.0.0-dev.18) (2026-12-02)
 
 ### 🐛 Bug Fixes

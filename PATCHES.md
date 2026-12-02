@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.18** (`dev`) · **17 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.19** (`dev`) · **15 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -14,9 +14,7 @@
 | **Allow screenshots** | Removes the FLAG_SECURE flag so playback screens can be captured. |
 | **Block PIXELA transmissions** | Stops viewing ranking and syslog transmissions to PIXELA servers. |
 | **Disable web browser** | Disables the built-in web browser (button, settings and split view). |
-| **Don't steal audio focus** | Prevents the app from taking audio focus and stopping other apps' music. Experimental. |
 | **Enable background playback by default** | Changes the initial background playback setting to on. |
-| **Enable camera launch** | Enables the QR code camera function. |
 | **Enable debug displays** | Shows antenna intensity and fullseg debug information. |
 | **Enable experimental features** | Adds feature flags for trick play, bookmarks, rotation and other hidden options. |
 | **Enable file logging** | Forces app logging on and writes logs to files/Logger. |

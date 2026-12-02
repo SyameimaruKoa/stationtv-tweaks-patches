@@ -1,3 +1,9 @@
+## [1.0.0-dev.20](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.19...v1.0.0-dev.20) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* remove Relax reception thresholds patch ([8bcfd70](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/8bcfd7072a4d27e676db95aac2d708ad31514fc9))
+
 ## [1.0.0-dev.19](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.18...v1.0.0-dev.19) (2026-12-02)
 
 ### 🐛 Bug Fixes

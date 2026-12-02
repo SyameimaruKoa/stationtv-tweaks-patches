@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.19",
+  "version": "1.0.0-dev.20",
   "patches": [
     {
       "name": "Allow dGuide cooperation",
@@ -311,35 +311,6 @@
           "values": null
         }
       ]
-    },
-    {
-      "name": "Relax reception thresholds",
-      "description": "Lowers the signal levels required for fullseg playback.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "jp.pixela.px02.stationtv.localtuner.full.app",
-          "name": "StationTV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1565C0",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.0028-r47276",
-              "versionCodes": {
-                "ARM64_V8A": 2847276
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Relax shutdown limits",

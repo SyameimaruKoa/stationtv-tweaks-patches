@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.19** (`dev`) · **15 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.20** (`dev`) · **14 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -20,7 +20,6 @@
 | **Enable file logging** | Forces app logging on and writes logs to files/Logger. |
 | **Ignore external display** | Reports that no external display is connected so playback keeps running. |
 | **Override config entries** | Writes user supplied key/value pairs into app_settings.dat.<br><sub>Options: Config entries</sub> |
-| **Relax reception thresholds** | Lowers the signal levels required for fullseg playback. |
 | **Relax shutdown limits** | Relaxes battery, memory and tuner timeout limits. |
 | **Relax while-watching restrictions** | Keeps TV volume control active when other audio is playing. |
 | **Retain original signature** | Keeps the original signature blocks for apps that read their own certificate. |

@@ -38,15 +38,13 @@ val relaxBatteryMemoryAndTunerTimeoutsPatch = patch(
 
 val enableDebugDisplaysPatch = patch(
     name = "Enable debug displays",
-    description = "Shows antenna intensity and fullseg debug information.",
+    description = "Shows the antenna intensity debug display.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_STATIONTV)
     execute {
         ConfigEditor.edit(
-            "ANTENNA_INTENSITY_DEBUG_MODE" to "1",
-            "DEBUG_FULLSEG_AVAILABLE" to "true",
-            "DEBUG_NATIVE_SETTING" to "true"
+            "ANTENNA_INTENSITY_DEBUG_MODE" to "1"
         )
     }
 }

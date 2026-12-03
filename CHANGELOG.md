@@ -1,3 +1,9 @@
+## [1.0.0-dev.24](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.23...v1.0.0-dev.24) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* Trim Enable debug displays to the one live config key ([119c895](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/commit/119c895e96ff013a5cd3a2baa14c54fedf3e09e0))
+
 ## [1.0.0-dev.23](https://github.com/SyameimaruKoa/stationtv-tweaks-patches/compare/v1.0.0-dev.22...v1.0.0-dev.23) (2026-12-02)
 
 ### ✨ New Features

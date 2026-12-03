@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.23** (`dev`) · **13 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.24** (`dev`) · **13 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -16,7 +16,7 @@
 | **Clarify setting descriptions** | Rewrites unclear stock setting descriptions and labels in plain Japanese. |
 | **Disable reservation background services** | Stops the reservation receiver so the app does not start resident processes at boot. |
 | **Disable web browser** | Disables the built-in web browser (button, settings and split view). |
-| **Enable debug displays** | Shows antenna intensity and fullseg debug information. |
+| **Enable debug displays** | Shows the antenna intensity debug display. |
 | **Enable file logging** | Forces app logging on and writes logs to files/Logger. |
 | **Ignore external display** | Reports that no external display is connected so playback keeps running. |
 | **Relax shutdown limits** | Relaxes battery, memory and tuner timeout limits. |

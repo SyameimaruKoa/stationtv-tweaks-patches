@@ -1,6 +1,6 @@
 # StationTV Tweaks
 
-Patches for the PIX-DT300N Android StationTV app (`jp.pixela.px02.stationtv.localtuner.full.app`).
+Patches for the PIX-DT300N Android StationTV app (`jp.pixela.px02.stationtv.localtuner.full.app`, supported version `2.0028-r47276`).
 
 Add this patch source to Morphe Manager on your Android device:
 
@@ -12,29 +12,26 @@ Or manually add this repository URL to Morphe Manager: `https://github.com/Syame
 
 ## Patches
 
+See [PATCHES.md](PATCHES.md) for the full generated list. In short:
+
 Default on:
 
-- Allow screenshots
-- Ignore external display
-- Relax while-watching restrictions
-- Block PIXELA transmissions
-- Allow dGuide cooperation (Morphe option toggle, default on)
-- Enable recording
+- **Allow screenshots** — Removes the FLAG_SECURE flag so playback screens can be captured.
+- **Allow dGuide cooperation** — Controls dGuide intent cooperation independently of PIXELA transmissions.
+- **Block PIXELA transmissions** — Stops viewing ranking and syslog transmissions to PIXELA servers.
+- **Clarify setting descriptions** — Rewrites unclear stock setting descriptions and labels in plain Japanese.
+- **Disable reservation background services** — Stops the reservation receiver so the app does not start resident processes at boot.
+- **Disable web browser** — Disables the built-in web browser (button, settings and split view).
+- **Enable debug displays** — Shows the antenna intensity debug display.
+- **Ignore external display** — Reports that no external display is connected so playback keeps running.
+- **Relax while-watching restrictions** — Keeps TV volume control active when other audio is playing.
+- **Shorten reception refresh** — Shortens reception level refresh intervals.
 
-Implemented but default off (enable any time in Expert mode):
+Default off:
 
-- Enable camera launch
-- Shorten reception refresh
-- Relax reception thresholds
-- Relax shutdown limits
-- Enable background playback by default
-- Enable experimental features
-- Enable debug displays
-- Replace web pages
-- Override config entries
-- Retain original signature
-- Grant storage permissions (experimental)
-- Fix recording storage detection (experimental)
+- **Enable file logging** — Forces app logging on and writes logs to files/Logger.
+- **Relax shutdown limits** — Relaxes battery, memory and tuner timeout limits.
+- **Retain original signature** — Keeps the original signature blocks for apps that read their own certificate.
 
 ## Build
 
@@ -48,6 +45,6 @@ The bundle is written to `patches/build/libs/patches-*.mpp`.
 
 ## Notes
 
-- `assets/app_settings.dat` edits replace existing values and add keys only when missing.
-- Recording and other feature flags must be verified on a device with the tuner attached.
+- Recording cannot be enabled by a patch: in this build the native recording engine is a stub with no implementation, so there is no recording patch.
+- Config patches edit `assets/app_settings.dat`: existing values are replaced, and keys are added only when missing.
 - Do not commit original APKs, keys, logs or recordings.
